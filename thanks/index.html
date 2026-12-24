@@ -52,7 +52,7 @@ html,body{margin:0;background:#0b3b35}
 #sq .round:active,#sq .pill:active{transform:translateY(3px);box-shadow:0 1px 0 #0003}
 #sq button:disabled{opacity:.4;cursor:default}
 #sq .panel{position:relative;background:var(--cream);padding:12px 14px 16px;display:flex;flex-direction:column;gap:12px;min-height:256px;border-radius:24px 24px 0 0;margin-top:-22px}
-#sq.snug .panel{min-height:0}#sq.dipping .panel{padding-bottom:12px}#sq.done .panel,#sq.snap .panel{display:none}
+#sq.snug .panel{min-height:0}#sq.dipping .panel{padding-bottom:12px}#sq.done .panel{min-height:0;margin-top:0;border-radius:0}#sq.done .panel:empty,#sq.snap .panel{display:none}
 #sq .tabs{display:flex;gap:3px;background:#f3e2c6;border-radius:22px;padding:4px}
 #sq .tabs button{flex:1;min-height:36px;border-radius:18px;font-weight:600;font-size:15px;color:var(--soft)}
 #sq .tabs button[aria-pressed=true]{background:var(--red);color:#fff;box-shadow:0 2px 0 var(--deep)}
@@ -95,7 +95,7 @@ html,body{margin:0;background:#0b3b35}
 #sq .bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(#fff6 0 35%,#fff0 36%),var(--red);transition:width .2s}
 #sq .by{flex:1;font-size:14px;line-height:1.35;color:var(--soft)}#sq .letter .by{font-size:12.5px;margin-top:9px;padding-top:8px;border-top:1.5px dashed #ecdcc0}#sq .by a{color:var(--red);font-weight:600;white-space:nowrap}
 #sq .off{opacity:.45}#sq .off svg{stroke-dasharray:none}
-#sq.done .stage{border-radius:0}
+#sq.done .stage:has(+.panel:empty){border-radius:0}
 #sq .letter{position:absolute;left:8%;right:8%;bottom:80px;background:#fffaf0;padding:17px 20px 15px;border-radius:20px;rotate:-1.2deg;box-shadow:0 4px 0 #e2cda9,0 12px 26px #0006;text-align:center;font-size:20px;line-height:1.35;text-wrap:balance;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text;animation:sq-in 1s .9s cubic-bezier(.2,1.3,.4,1) both}
 #sq .letter small{display:block;font:500 14px/1.3 Fredoka,sans-serif;color:var(--soft);margin-top:6px}
 #sq .end{position:absolute;left:14px;right:14px;bottom:16px;display:flex;gap:10px;animation:sq-in .7s 1.7s both}
@@ -146,7 +146,7 @@ html,body{margin:0;background:#0b3b35}
   </div>
   <div class="panel" id="sq-panel"></div>
 </div>
-<script id="sq-data" type="application/json">{"mode":"gift","local":false,"to":"你","from":"Linger 团队","gift":{"shape":"bass","shell":"milk","goo":"jam","face":"grin","head":"santa","coats":2,"mix":["pearl"],"deco":[["linger",0.2,0.7],["heart",-0.32,0.6],["holly",0.3,0.02],["snow",-0.36,-0.36]],"says":["嗨，是 Linger 团队","咔，拆礼物的声音","谢谢你一直在","再捏一下，快到了","好啦，打开看看"],"note":"谢谢你一路陪着 Linger。因为有你，我们每天都很有干劲。愿你这个冬天暖暖的，新的一年顺顺利利。圣诞快乐！"}}</script>
+<script id="sq-data" type="application/json">{"mode":"gift","hosted":true,"local":false,"to":"你","from":"Linger 团队","gift":{"shape":"bass","shell":"milk","goo":"jam","face":"grin","head":"santa","coats":2,"mix":["pearl"],"deco":[["linger",0.2,0.7],["heart",-0.32,0.6],["holly",0.3,0.02],["snow",-0.36,-0.36]],"says":["嗨，是 Linger 团队","咔，拆礼物的声音","谢谢你一直在","再捏一下，快到了","好啦，打开看看"],"note":"谢谢你一路陪着 Linger。因为有你，我们每天都很有干劲。愿你这个冬天暖暖的，新的一年顺顺利利。圣诞快乐！"}}</script>
 <script>
 (() => {
 "use strict";
@@ -854,6 +854,7 @@ const DECO = ["star", "berry", "holly", "candy", "snow", "heart", "button", "lin
 const SAYS = ["嗨，轻一点", "啊，那是我的壳", "等等，还挺舒服", "再捏捏我", "好吧，都归你"], NOTE = "圣诞快乐。有你在，真好。";
 const ZH = { sharp: "升号", phones: "耳机音符", bass: "低音谱号", ink: "墨黑", milk: "奶白", calm: "呆呆", grin: "咧嘴", star: "星星", tree: "圣诞树", ginger: "姜饼", snowman: "雪人", mug: "热可可", bauble: "彩球", cranberry: "蔓越莓", pine: "松针", gold: "麦芽金", snow: "雪花", rose: "玫瑰粉", jam: "果酱", honey: "蜂蜜", mint: "薄荷", cream: "奶油", bubblegum: "泡泡糖", blueberry: "蓝莓", happy: "开心", cat: "猫猫", sleepy: "犯困", wow: "哇", grumpy: "生气", wink: "眨眼", santa: "圣诞帽", bow: "蝴蝶结", antlers: "鹿角", none: "不戴", berry: "红果", holly: "冬青", candy: "拐杖糖", heart: "爱心", button: "纽扣", linger: "Linger", glitter: "闪粉", fluff: "绒毛", pearl: "珠光", frost: "冰霜" };
 const INSTALL = "https://docs.heylinger.com/install/desktop-app";
+const MAKE = "https://choploveme.github.io/christmas-squishy/make/"; // squishies are made in Linger; a gift page only opens them
 const pick = (list, v) => (list.includes(v) ? v : list[0]);
 const text = (v, n) => String(v ?? "").slice(0, n);
 const el = (tag, props = {}, ...kids) => { const { pressed, style, ...more } = props, n = Object.assign(document.createElement(tag), more); if (pressed !== undefined) n.setAttribute("aria-pressed", pressed); if (style) n.style.cssText = style; n.append(...kids.filter((k) => k != null)); return n; };
@@ -883,6 +884,7 @@ function clean(x = {}) {
 }
 const ideas = (DATA.ideas || []).slice(0, 3).map(clean), who = { to: text(DATA.to, 30), from: text(DATA.from, 30) };
 const GIFT = DATA.mode === "gift";
+if (!GIFT && JSON.parse($("sq-data").textContent).hosted) location.replace(MAKE);
 let receiving = GIFT, ideaIndex = 0, g = clean(GIFT ? DATA.gift : ideas[0] || { deco: ["holly", "snow"] });
 let screen = GIFT ? "gift" : "edit", tab = ideas.length ? "idea" : "shape", brush = "star", local = !!DATA.local;
 
@@ -990,7 +992,7 @@ const PANEL = {
     el("label", { className: "field tall" }, el("textarea", { rows: 2, value: g.note, maxLength: 60, oninput: (e) => { g.note = e.target.value.replace(/\n/g, " "); tags(); } }), el("small", {}, "藏在最里面，要慢慢捏很久才会看到。")),
     el("div", { className: "foot" }, round("back", "返回", () => go("edit")), keeper(), button("先捏捏", () => go("test")), button("发到微信", send, "pill go"))],
   gift: () => [el("div", { className: "bar", role: "progressbar", ariaLabel: "蜡壳碎了多少" }, el("i", { id: "sq-bar" })), el("div", { className: "foot" }, screen === "test" ? round("back", "返回", () => (home ? leave() : go("bagged"))) : null, maker(), toggle("music"), toggle("effects"))],
-  open: () => [],
+  open: () => (receiving ? [el("div", { className: "foot" }, button("在 Linger 里回捏一颗", () => (location.href = MAKE), "pill go"))] : []),
 };
 PANEL.test = PANEL.gift;
 const JAR = { glitter: ["#ffcf4d", "#fff3c0"], fluff: ["#ffb3c6", "#ffe3ea"], pearl: ["#c9c4f5", "#d5fbef"], frost: ["#eef6fb", "#ffffff"] }, SPOT = { glitter: "left:3%;top:13%", fluff: "left:3%;top:39%", pearl: "right:3%;top:13%", frost: "right:3%;top:39%" };
@@ -998,7 +1000,7 @@ const jarArt = ([a, b]) => `<svg viewBox="0 0 54 62"><rect x="12" y="3" width="3
 const OVER = {
   wax: () => [...MIX.map((m) => { const b = el("button", { type: "button", className: "jar", style: SPOT[m], pressed: g.mix.includes(m), innerHTML: jarArt(JAR[m]) + ZH[m], onclick: () => { g.mix = g.mix.includes(m) ? g.mix.filter((x) => x !== m) : [...g.mix, m]; b.setAttribute("aria-pressed", g.mix.includes(m)); wake(); if (g.mix.includes(m)) { sound?.pour(); sprinkle(JAR[m], b); } dip.stir += .6; dip.splash = Math.max(dip.splash, .5); } }); return b; }),
     el("div", { className: "dip" }, button("浸一下", () => { wake(); dip.auto = true; }), el("div", { className: "coats", id: "sq-coats", ariaLabel: "裹了几层蜡" }, ...[0, 1, 2, 3, 4].map((i) => el("i", { className: i < g.coats ? "on" : "" }))), round("next", "装袋", () => go("bagged"), { className: "go", disabled: !g.coats }))],
-  open: () => [el("div", { className: "letter" }, g.note, who.from ? el("small", {}, `爱你的 ${who.from}`) : null, maker()), el("div", { className: "end" }, round("again", "再捏一次", () => go(receiving ? "gift" : "test")), toggle("music"), home ? null : keeper(), button(receiving ? "回捏一颗" : home ? "收藏架" : "好了", () => (receiving ? makeBack() : home ? leave() : go("bagged")), "pill go"))],
+  open: () => [el("div", { className: "letter" }, g.note, who.from ? el("small", {}, `爱你的 ${who.from}`) : null, maker()), el("div", { className: "end" }, round("again", "再捏一次", () => go(receiving ? "gift" : "test")), toggle("music"), home ? null : keeper(), receiving ? null : button(home ? "收藏架" : "好了", () => (home ? leave() : go("bagged")), "pill go"))],
 };
 
 function tags() {
@@ -1023,7 +1025,6 @@ function applyDeco() {
   maps = copyMaps(baseMaps); g.deco.forEach((t) => pressTop(maps, t)); R.maps(maps);
   for (let i = 0; i < V; i++) bulk[i] = maps.h[Math.min(N - 1, Math.round(Math.floor(i / GRID) / (GRID - 1) * (N - 1))) * N + Math.round(i % GRID / (GRID - 1) * (N - 1))];
 }
-function makeBack() { [who.to, who.from] = [who.from, who.to]; receiving = local = false; g = clean({ deco: ["holly", "snow"] }); tab = "shape"; screen = "edit"; resculpt(); freshShell(); boing(); show(); }
 const fleck = (x, y, s, c, r = "50%", from = "") => el("i", { className: "fleck", style: `--x:${x}px;--y:${y}px;--s:${s}px;--c:${c};--r:${r};${from}`, onanimationend: (e) => e.target.remove() });
 function sprinkle(colors, jar) { const a = jar.getBoundingClientRect(), b = over.getBoundingClientRect(), x = a.left - b.left + 30, y = a.top - b.top + 30; for (let i = 0; i < 18; i++) over.append(fleck(b.width / 2 - x + (Math.random() - .5) * 130, b.height * .7 - y, 3 + Math.random() * 6, colors[i % 2], "50%", `left:${x}px;top:${y}px;animation-duration:${.7 + Math.random() * .7}s`)); }
 function celebrate() { const c = [SHELL[g.shell], GOO[g.goo], "#fff", "#ffcf4d"]; for (let i = 0; i < 46; i++) { const a = Math.random() * TAU, d = 110 + Math.random() * 210; over.append(fleck(Math.cos(a) * d, Math.sin(a) * d - 40, 5 + Math.random() * 11, c[i % 4], i % 3 ? "50%" : "35% 65% 50% 50%")); } boing(2.2); sound?.plop(); }
